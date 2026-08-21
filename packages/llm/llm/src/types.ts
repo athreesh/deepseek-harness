@@ -369,6 +369,12 @@ export interface GenerateOptions {
    */
   sessionId?: Branded<'SessionId'>
   /**
+   * Immediate parent identity for a session-backed child request. The agent
+   * loop derives it from durable Session metadata; root and direct one-shot
+   * requests leave it unset.
+   */
+  parentSessionId?: Branded<'SessionId'>
+  /**
    * Provider-neutral classification for an auxiliary model call. Adapters may
    * map the purpose to model-hidden transport metadata or purpose-specific
    * generation policy. Ordinary conversation requests leave it unset.

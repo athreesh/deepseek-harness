@@ -102,4 +102,4 @@ Pass-through; the registry preserves the assembled request prefix, while the sel
 - **Producer-gated variants stay out until produced** — `prefill`, per-tool `strict`, block `cache` hints, and the `agent` message-source variant were pruned as producerless ([Agent Note](../../../.agents/notes/archived/simplification/2026-07-04-prune-producerless-vocabulary-variants.md)).
 - **`BlockAssembler` handles core block kinds only** — a plugin-added block type whose stream is never closed by `block-end` makes `blocks()` throw.
 - **`APP_IDENTITY.url` names a repository that does not exist yet** — the public home must be reachable before release.
-- **`GenerateOptions.sessionId` is a locally-declared brand** — importing dsh-session's `SessionId` would cycle; a future ids-owning package would dissolve the workaround.
+- **`GenerateOptions.sessionId` and `parentSessionId` are locally-declared brands** — importing dsh-session's `SessionId` would cycle; a future ids-owning package would dissolve the workaround.

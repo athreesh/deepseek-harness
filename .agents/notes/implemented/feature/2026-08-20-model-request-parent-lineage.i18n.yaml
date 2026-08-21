@@ -1,0 +1,6 @@
+# Bilingual-pair consistency record (docs/i18n/README.md): the git blob hash of each
+# side as of the last confirmed-consistent state. Both languages carry equal authority;
+# after editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/feature/2026-08-20-model-request-parent-lineage.md
+2026-08-20-model-request-parent-lineage.md: ccf8722b7bc0faa89508c269c971f61a584890a4
+2026-08-20-model-request-parent-lineage.zh.md: 29c785b07e5ca18d6cb4750d985efa0463ec9c1d

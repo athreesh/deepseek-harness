@@ -508,6 +508,9 @@ export class ReactLoopAgent implements Agent {
       ...header.system !== undefined ? { system: header.system } : {},
       ...header.tools !== undefined ? { tools: header.tools } : {},
       sessionId: this.session.id,
+      ...this.session.header.parentSession === undefined
+        ? {}
+        : { parentSessionId: this.session.header.parentSession },
       signal,
     }))
     return { request, ...preparedCall === undefined ? {} : { preparedCall } }

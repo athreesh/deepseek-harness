@@ -329,6 +329,9 @@ export class DeepSeekAdapter extends LlmAdapter {
       ...options.sessionId !== undefined
         ? { 'x-deepseek-harness-session-id': String(options.sessionId) }
         : {},
+      ...options.parentSessionId !== undefined
+        ? { 'x-deepseek-harness-parent-session-id': String(options.parentSessionId) }
+        : {},
       ...options.purpose === 'compaction'
         ? { 'x-deepseek-harness-compact': '1' }
         : {},

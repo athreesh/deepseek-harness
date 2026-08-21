@@ -158,6 +158,9 @@ export async function summarizeWithLlm(
     ...input.tools === undefined ? {} : { tools: [...input.tools] },
     maxTokens: config.maxTokens,
     sessionId: agent.session.id,
+    ...agent.session.header.parentSession === undefined
+      ? {}
+      : { parentSessionId: agent.session.header.parentSession },
     purpose: 'compaction',
     ...signal === undefined ? {} : { signal },
   }

@@ -111,6 +111,26 @@ describe('request stability across the loop', () => {
     expectPrefixExtension(adapter.requests[0]!, adapter.requests[1]!)
   })
 
+  it('stamps durable parent lineage on a child request', async () => {
+    const adapter = new MockAdapter([textResponse('done')])
+    const ctx = await harness(adapter)
+    const handle = await ctx.agents.create({
+      sessionId: SessionId('child'),
+      meta: { parentSession: SessionId('parent'), origin: 'subagent' },
+      agentOptions: { provider: 'mock', model: 'mock' },
+    })
+
+    send(handle.agent, 'run')
+    await waitForIdle(ctx, handle.agent)
+
+    expect(adapter.requests[0]).toMatchObject({
+      sessionId: 'child',
+      parentSessionId: 'parent',
+    })
+    await handle.dispose()
+    await ctx.fiber.dispose()
+  })
+
   it('logs adapter defaults, supports per-turn effort changes, and restores the effective value', async () => {
     const reasoning = {
       efforts: [
